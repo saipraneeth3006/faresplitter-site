@@ -17,3 +17,5 @@ Built for the CodeChef VIT Chennai Student Chapter Web Development recruitment t
 HTML, CSS and vanilla JavaScript in a **single file** (`index.html`). No frameworks, no build step, no dependencies.
 
 The calculation logic (the "backend" layer) lives in the same file. Data is stored in the browser's `localStorage`.
+
+DEPLOYED LINK : https://faresplitter-site.vercel.app/
