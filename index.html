@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fare Splitter</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:15px/1.4 Poppins,system-ui,sans-serif;color:#1b1b1b;background:linear-gradient(180deg,#FF7449,#FF9A52 50%,#FFC35E) fixed}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:auto;padding:20px 16px 120px}
+.hd{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:18px;gap:12px}
+.hd h1{margin:0;font-size:28px}.hd small{opacity:.9}
+.logo{font-weight:700;font-size:22px;display:flex;gap:10px;align-items:center}
+.logo i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#fff;color:#FF6B3D;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.st{background:linear-gradient(145deg,#363636,#121212);color:#fff;border-radius:24px;padding:20px;position:relative;box-shadow:0 12px 26px #0004}
+.st b{display:block;font-size:clamp(22px,4.4vw,34px)}.st small{opacity:.8}
+.st .ar{position:absolute;right:16px;bottom:10px;font-size:34px;opacity:.22}
+.cols{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:860px){.cols{grid-template-columns:1.3fr 1fr;align-items:start}}
+.sh{display:flex;justify-content:space-between;align-items:center;color:#fff;margin:0 4px 10px}.sh h2{margin:0;font-size:20px}
+.card{display:block;background:#fff;border-radius:24px;padding:14px 16px;margin-bottom:14px;box-shadow:0 10px 22px #0002}
+.top{display:flex;align-items:center;gap:12px}.top>div{flex:1}
+.sub,.top small{color:#777;font-size:13px;display:block}
+.ic{width:46px;height:46px;border-radius:50%;background:#cfe8ff;display:inline-grid;place-items:center;font-size:22px;flex:none}
+hr{border:0;border-top:1px solid #eee;margin:10px 0}
+.bot{display:flex;align-items:center;gap:10px}
+.avs{display:flex}.avs .av{margin-left:-10px;border:2px solid #fff}.avs .av:first-child{margin:0}
+.av{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:600;flex:none}
+.pill{flex:1;display:flex;justify-content:space-between;padding:9px 16px;border-radius:99px;font-size:14px}
+.g{background:#C9F7C9;color:#0b7a2b}.r{background:#FFDADA;color:#b3173a}.n{background:#F1ECE4;color:#333}
+.gt{color:#0b7a2b}.rt{color:#b3173a}.big{display:block;font-size:30px}
+.sheet{background:#F7F2EB;border-radius:28px;padding:18px;margin-bottom:16px;box-shadow:0 10px 22px #0002}
+.sheet h2,.sheet h3{margin:0 0 6px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fff;border-radius:18px;margin-top:10px;width:100%;border:0;font:inherit;text-align:left}
+.row>div,.row>span:nth-child(2){flex:1}
+.mini{display:flex;align-items:center;gap:10px;padding:6px 0}.mini span{flex:1}
+.ex{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;margin-top:10px}.ex>div{flex:1}.ex small{display:block;color:#666;font-size:12px}.ex .r2{text-align:right}.ex .r2 small{font-size:11px}
+.btn{border:0;border-radius:99px;padding:13px 22px;background:#111;color:#fff;font:600 15px Poppins;cursor:pointer;width:100%}.btn.sm{width:auto;padding:8px 16px;font-size:13px}
+.in{width:100%;padding:11px 14px;border:1px solid #e3dccf;border-radius:14px;font:inherit;background:#fff;margin:4px 0 12px}
+label{font-size:13px;color:#555;display:block}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;background:#262626;border-radius:99px;box-shadow:0 10px 30px #0006;z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:#ddd;display:grid;place-items:center;cursor:pointer}
+.nav button.on{background:#444;color:#fff}.nav .plus{background:#FF6B3D;color:#fff}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{color:#fff;display:grid;place-items:center;width:40px;height:40px}
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.md{background:#F7F2EB;width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px}
+@media(min-width:600px){.ov{align-items:center}.md{border-radius:28px}}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh h2{margin:0}
+.x{border:0;background:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.chip{margin:0}.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:6px 14px;border-radius:99px;background:#fff;border:1px solid #e3dccf;cursor:pointer;color:#222;font-size:14px}
+.chip input:checked+span{background:#111;color:#fff}
+.chip input:focus-visible+span,button:focus-visible,.in:focus-visible{outline:3px solid #FF6B3D}
+form[data-mode=equal] .cu,form[data-mode=custom] .eq{display:none}
+  .notice{background:#FFF4D6;border-radius:14px;padding:10px 14px;font-size:13px;margin-bottom:14px;color:#5a4300}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#b3173a;color:#fff;padding:10px 18px;border-radius:99px;z-index:20;display:none;max-width:90vw}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=p=>(p<0?'-':'')+'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const D8=s=>new Date(s.replace(' ','T')+'Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const IC={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 010 7M19 20c0-3-1.500-4.800-4-5.600"/>',plus:'<path d="M12 5v14M5 12h14"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',out:'<path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+let S={meId:localStorage.me,d:null};
+function toast(m,ok){const t=$('#toast');t.textContent=m;t.style.background=ok?'#0b7a2b':'#b3173a';t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)}
+const go=f=>async e=>{e.preventDefault&&e.preventDefault();try{await f(e)}catch(x){toast(x.message)}};
+/* ---- Standalone mode: if no backend is reachable, the same API runs in the browser (localStorage) ---- */
+const LK='fare_local_v2',nowS=()=>new Date().toISOString().slice(0,19).replace('T',' ');
+const splitEqual=(t,ids)=>{const b=Math.floor(t/ids.length);let r=t-b*ids.length;const o={};ids.forEach(i=>o[i]=b+(r-->0?1:0));return o};
+const minTransfers=net=>{let c=[],d=[];for(const i in net)net[i]>0?c.push([+i,net[i]]):net[i]<0&&d.push([+i,-net[i]]);const o=[],big=(a,b)=>b[1]-a[1];while(c.length&&d.length){c.sort(big);d.sort(big);const a=Math.min(c[0][1],d[0][1]);o.push({from:d[0][0],to:c[0][0],amt:a});c[0][1]-=a;d[0][1]-=a;c=c.filter(x=>x[1]);d=d.filter(x=>x[1])}return o};
+function lSeed(){return{nid:1,gid:1,people:[],groups:[]}}
+const lview=(g,d)=>{const net={};g.members.forEach(i=>net[i]=0);g.expenses.forEach(e=>{net[e.payer_id]+=e.amount;for(const u in e.shares)net[u]-=e.shares[u]});g.settlements.forEach(x=>{net[x.from_id]+=x.amount;net[x.to_id]-=x.amount});
+ return{id:g.id,name:g.name,icon:g.icon,created_at:g.created_at,members:g.members.map(id=>d.people.find(p=>p.id==id)),expenses:[...g.expenses].reverse(),settlements:[...g.settlements].reverse(),net,plan:minTransfers(net),total:g.expenses.reduce((a,e)=>a+e.amount,0)}};
+function localApi(u,m,b){
+ const d=JSON.parse(localStorage.getItem(LK)||'null')||lSeed(),[path,qs]=u.split('?'),P=path.split('/').filter(Boolean),bad=t=>{throw Error(t)},by=(a,c)=>a.name.localeCompare(c.name);
+ const out=(()=>{
+  if(P[0]=='people'){if(m=='GET')return[...d.people].sort(by);
+   const name=(b.name||'').trim().replace(/\s+/g,' ');if(!name)bad('Name is required');
+   let p=d.people.find(x=>x.name.toLowerCase()==name.toLowerCase());if(!p){p={id:d.nid++,name};d.people.push(p)}return{id:p.id}}
+  if(P[0]=='state'){const id=+new URLSearchParams(qs).get('me'),me=d.people.find(p=>p.id==id);if(!me)bad('Unknown person');
+   return{me,friends:d.people.filter(p=>p.id!=id&&d.groups.some(g=>g.members.includes(id)&&g.members.includes(p.id))).sort(by),groups:d.groups.filter(g=>g.members.includes(id)).reverse().map(g=>lview(g,d))}}
+  if(P[0]=='groups'&&P.length==1){if(!(b.name||'').trim())bad('Group name is required');
+   const g={id:d.gid++,name:b.name.trim(),icon:b.icon||'🧾',created_at:nowS(),members:[...new Set([b.creator,...(b.members||[])])].filter(i=>d.people.some(p=>p.id==i)),expenses:[],settlements:[],eid:1};d.groups.push(g);return{id:g.id}}
+  const g=d.groups.find(x=>x.id==P[1]);if(!g)bad('Group not found');
+  if(P[2]=='members'){if(!d.people.some(p=>p.id==b.userId))bad('Unknown person');if(!g.members.includes(b.userId))g.members.push(b.userId);return{ok:1}}
+  if(P[2]=='expenses'){const amount=Math.round(b.amount*100);if(!b.title||!(amount>0))bad('Enter a name and an amount above 0');let shares={};
+   if(b.mode=='custom'){for(const k in b.custom){const v=Math.round(b.custom[k]*100);if(v>0)shares[k]=v}if(Object.values(shares).reduce((x,y)=>x+y,0)!==amount)bad('Custom amounts must add up to the total')}
+   else{if(!(b.participants||[]).length)bad('Pick at least one person');shares=splitEqual(amount,b.participants)}
+   if(!g.members.includes(b.payer)||Object.keys(shares).some(k=>!g.members.includes(+k)))bad('Everyone must be a group member');
+   g.expenses.push({id:g.eid++,title:b.title.trim(),amount,payer_id:b.payer,created_at:nowS(),shares});return{ok:1}}
+  if(P[2]=='settle'){const amount=Math.round(b.amount*100);if(!g.members.includes(b.from)||!g.members.includes(b.to)||b.from==b.to)bad('Invalid payment');if(!(amount>0))bad('Enter an amount above 0');
+   g.settlements.push({id:g.settlements.length+1,from_id:b.from,to_id:b.to,amount,created_at:nowS()});return{ok:1}}
+  bad('Not found')})();
+ localStorage.setItem(LK,JSON.stringify(d));return out}
+async function api(u,m='GET',b){return localApi(u,m,b)}
+function fail(x){if(/Unknown person/.test(x.message))return logout();$('#app').innerHTML=`<div class="w" style="max-width:460px;padding-top:8vh"><section class="sheet"><h2>Can't load the app</h2><p>${esc(x.message)}</p><button class="btn" onclick="location.reload()">Try again</button></section></div>`}
+const load=async()=>{S.d=await api('/state?me='+S.meId);render()};
+function logout(){localStorage.removeItem('me');S={meId:null,d:null,local:S.local};location.hash='';render()}
+const me=()=>S.d.me.id,mine=g=>g.net[me()]||0;
+const av=u=>`<span class="av" style="background:hsl(${u.id*67%360} 50% 42%)" title="${esc(u.name)}">${esc(u.name[0])}</span>`;
+const nm=(g,id)=>id==me()?'You':esc((g.members.find(m=>m.id==id)||{}).name);
+const pill=n=>n>0?`<div class="pill g"><span>You are owed</span><b>${R(n)}</b></div>`:n<0?`<div class="pill r"><span>You owe</span><b>${R(-n)}</b></div>`:`<div class="pill n" style="justify-content:center">Settled up</div>`;
+const hdr=()=>`<div class="hd"><span class="logo"><i>₹</i>Fare Splitter</span>${av(S.d.me)}</div>`;
+const ttl=(t,s)=>`<div class="hd"><div><h1>${t}</h1><small>${s}</small></div>${av(S.d.me)}</div>`;
+
+function mineRows(g){return g.plan.filter(p=>p.from==me()||p.to==me()).map(p=>{const o=p.to==me(),u=g.members.find(m=>m.id==(o?p.from:p.to));
+ return `<div class="mini"><span>${o?esc(u.name)+' owes you':'You owe '+esc(u.name)}</span><b class="${o?'gt':'rt'}">${R(p.amt)}</b></div>`}).join('')}
+function gcard(g,rows){return `<a class="card" href="#g/${g.id}"><div class="top"><span class="ic">${g.icon}</span><div><b>${esc(g.name)}</b><small>${D8(g.created_at)} · ${g.members.length} people</small></div><b>${R(g.total)}</b></div><hr>${rows?mineRows(g):''}<div class="bot"><span class="avs">${g.members.slice(0,4).map(av).join('')}</span>${pill(mine(g))}</div></a>`}
+function fbal(){const b={};S.d.groups.forEach(g=>g.plan.forEach(p=>{if(p.to==me())b[p.from]=(b[p.from]||0)+p.amt;if(p.from==me())b[p.to]=(b[p.to]||0)-p.amt}));return b}
+function friendRows(){const b=fbal();return S.d.friends.map(f=>{const n=b[f.id]||0;return `<div class="row">${av(f)}<div><b>${esc(f.name)}</b><small class="sub">${n>0?`Owes you <b class="gt">${R(n)}</b>`:n<0?`You owe <b class="rt">${R(-n)}</b>`:'Settled up'}</small></div></div>`}).join('')||'<p class="sub">People you share groups with show up here.</p>'}
+
+function home(){const gs=S.d.groups,owe=gs.reduce((a,g)=>a+Math.max(-mine(g),0),0),owed=gs.reduce((a,g)=>a+Math.max(mine(g),0),0),pend=gs.filter(g=>mine(g));
+ return `${hdr()}<div class="stats"><div class="st"><b>${R(owe)}</b><small>You Owe</small><span class="ar">↗</span></div><div class="st"><b>${R(owed)}</b><small>Owes you</small><span class="ar">↙</span></div></div>
+ <p><button class="btn" onclick="groupModal()">+ Create new group</button></p>
+ <div class="cols"><section><div class="sh"><h2>Pending Bills</h2><a href="#groups">View All</a></div>${pend.map(g=>gcard(g)).join('')||(S.d.groups.length?'<div class="card sub">All settled up. Nothing pending.</div>':'<div class="card sub">No groups yet. Create your first group to start splitting.</div>')}${gs.some(g=>!mine(g))?'<div class="sh" style="margin-top:18px"><h2>Your Groups</h2></div>'+gs.filter(g=>!mine(g)).map(g=>gcard(g)).join(''):''}</section>
+ <section class="sheet"><div class="sh" style="color:#1b1b1b"><h2>Friends</h2></div>${friendRows()}</section></div>`}
+function groups(){const gs=S.d.groups;return `${ttl('Groups',`You are in ${gs.length} group${gs.length==1?'':'s'}.`)}<p><button class="btn sm" style="background:#fff;color:#111" onclick="groupModal()">+ New group</button></p>${gs.map(g=>gcard(g,1)).join('')||'<div class="card sub">No groups yet.</div>'}`}
+function friends(){return `${ttl('Friends',`${S.d.friends.length} friends`)}<section class="sheet">${friendRows()}</section>`}
+function planRow(g,p){return `<div class="row"><div>${nm(g,p.from)} ${p.from==me()?'pay':'pays'} ${p.to==me()?'you':nm(g,p.to)}<b style="display:block" class="${p.to==me()?'gt':p.from==me()?'rt':''}">${R(p.amt)}</b></div><button class="btn sm" onclick="settleModal(${g.id},${p.from},${p.to},${p.amt})">Record payment</button></div>`}
+function groupPage(id){const g=S.d.groups.find(x=>x.id==id);if(!g)return `<p style="color:#fff">Group not found. <a href="#home"><u>Home</u></a></p>`;const n=mine(g);
+ const ex=g.expenses.map(e=>{const s=e.shares[me()]||0;let c='n',t='Not involved',l='';
+  if(e.payer_id==me()){const o=e.amount-s;if(o>0){c='g';t='Owes you';l=R(o)}else{t='You paid'}}else if(s>0){c='r';t='You owe';l=R(s)}
+  return `<div class="ex ${c}"><span class="ic" style="background:#fff">🧾</span><div><b>${esc(e.title)}</b><small>${nm(g,e.payer_id)} paid ${R(e.amount)} · ${D8(e.created_at)}</small></div><div class="r2"><small>${t}</small><b>${l}</b></div></div>`}).join('')||'<p class="sub">No expenses yet.</p>';
+ return `<div class="hd"><a href="#groups" class="back" aria-label="Back">${ic('back')}</a><b style="font-size:18px">${esc(g.name)}</b><span class="ic">${g.icon}</span></div>
+ <div class="card"><div class="top"><div><small>${n<0?'You owe':n>0?'You are owed':'Total spent '+R(g.total)}</small><b class="big ${n<0?'rt':'gt'}">${n?R(Math.abs(n)):'Settled up'}</b></div><button class="btn sm" onclick="settleMine(${g.id})">Settle</button></div></div>
+ <div class="cols"><div><section class="sheet"><h3>Who owes whom?</h3>${g.plan.map(p=>planRow(g,p)).join('')||'<p class="sub">Everyone is settled up.</p>'}</section>
+ <section class="sheet"><div class="sh" style="color:#1b1b1b"><h3>Members</h3><button class="btn sm" onclick="memberModal(${g.id})">Add member</button></div><div class="avs" style="flex-wrap:wrap;gap:6px">${g.members.map(m=>`<span class="mini">${av(m)}${esc(m.name)}</span>`).join('')}</div></section></div>
+ <section class="sheet"><div class="sh" style="color:#1b1b1b"><h3>Expenses · ${R(g.total)}</h3><button class="btn sm" onclick="expenseModal(${g.id})">Add expense</button></div>${ex}
+ ${g.settlements.length?`<h3 style="margin-top:18px">Payments</h3>`+g.settlements.map(s=>`<div class="mini"><span>${nm(g,s.from_id)} paid ${nm(g,s.to_id)}</span><b>${R(s.amount)}</b></div>`).join(''):''}</section></div>`}
+
+function render(){
+ if(!S.meId){whoView().catch(fail);return}if(!S.d)return;
+ const h=location.hash.slice(1)||'home',on=k=>h==k?'on':'';
+ const body=h.startsWith('g/')?groupPage(+h.slice(2)):({home,groups,friends}[h]||home)();
+ $('#app').innerHTML=`<div class="w">${body}</div><nav class="nav" aria-label="Main"><button class="${on('home')}" onclick="location.hash='home'" aria-label="Home">${ic('home')}</button><button class="${on('groups')||h.startsWith('g/')?'on':''}" onclick="location.hash='groups'" aria-label="Groups">${ic('users')}</button><button class="plus" onclick="expenseModal(${h.startsWith('g/')?+h.slice(2):0})" aria-label="Add expense">${ic('plus')}</button><button class="${on('friends')}" onclick="location.hash='friends'" aria-label="Friends">${ic('user')}</button><button onclick="logout()" aria-label="Switch person">${ic('out')}</button></nav>`}
+async function whoView(){
+ $('#app').innerHTML=`<div class="w" style="max-width:460px;padding-top:8vh"><div class="hd"><span class="logo"><i>₹</i>Fare Splitter</span></div><form class="sheet" id="nf"><h2>What's your name?</h2><p class="sub">No sign-up needed. Just your name.</p><input class="in" name="name" required autofocus autocomplete="off" aria-label="Your name"><button class="btn">Continue</button></form></div>`;
+ $('#nf').onsubmit=go(async e=>{const id=(await api('/people','POST',{name:new FormData(e.target).get('name')})).id;S.meId=localStorage.me=id;await load()})}
+
+function modal(t,body,cb){const m=document.createElement('div');m.className='ov';
+ m.innerHTML=`<form class="md" role="dialog" aria-label="${t}"><div class="mh"><h2>${t}</h2><button type="button" class="x" aria-label="Close">✕</button></div>${body}${cb?'<button class="btn">Save</button>':''}</form>`;document.body.append(m);
+ m.querySelector('.x').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ m.querySelector('form').onsubmit=go(async e=>{const b=[...e.target.children].find(x=>x.matches('button.btn'));if(b){b.disabled=true;b.textContent='Saving…'}
+  try{await cb(new FormData(e.target));m.remove();await load();toast('Saved ✓',1)}finally{if(b){b.disabled=false;b.textContent='Save'}}});return m}
+const chips=(l,name,chk)=>`<div class="chips">${l.map(u=>`<label class="chip"><input type="checkbox" name="${name}" value="${u.id}" ${chk?'checked':''}><span>${esc(u.name)}</span></label>`).join('')}</div>`;
+const opts=(l,sel)=>l.map(u=>`<option value="${u.id}" ${u.id==sel?'selected':''}>${u.id==me()?'You':esc(u.name)}</option>`).join('');
+
+function nameFields(inp){const box=inp.closest('form').querySelector('.nf'),old=[...box.querySelectorAll('input')].map(i=>i.value),n=Math.max(1,Math.min(20,+inp.value||1));
+ box.innerHTML=Array.from({length:n},(_,i)=>`<input class="in" name="f" placeholder="Friend ${i+1} name" autocomplete="off" value="${esc(old[i]||'')}">`).join('')}
+function groupModal(){const m=modal('Create new group',`<label>Group name<input class="in" name="name" required placeholder="e.g. Goa trip"></label><label>Icon<select class="in" name="icon">${['🏔️','🎂','🛒','🍽️','🏠','✈️','🎉'].map(i=>`<option>${i}</option>`).join('')}</select></label><label>How many friends are you adding? (you are included automatically)<input class="in" name="count" type="number" min="1" max="20" value="2" oninput="nameFields(this)"></label><label>Their names</label><div class="nf"></div>`,
+ async f=>{const seen=new Set([S.d.me.name.toLowerCase()]),ids=[];
+  for(const raw of f.getAll('f')){const n=raw.trim().replace(/\s+/g,' ');if(!n||seen.has(n.toLowerCase()))continue;seen.add(n.toLowerCase());ids.push((await api('/people','POST',{name:n})).id)}
+  if(!ids.length)throw Error('Enter at least one friend name');
+  const r=await api('/groups','POST',{creator:me(),name:f.get('name'),icon:f.get('icon'),members:ids});await load();location.hash='g/'+r.id});
+ nameFields(m.querySelector('[name=count]'))}
+function memberModal(gid){modal('Add member',`<label>Name<input class="in" name="name" required autocomplete="off"></label>`,async f=>{const id=(await api('/people','POST',{name:f.get('name')})).id;await api(`/groups/${gid}/members`,'POST',{userId:id})})}
+function expenseModal(gid){
+ if(!gid){const gs=S.d.groups;if(!gs.length){toast('Create a group first');return groupModal()}
+  return modal('Choose a group',gs.map(g=>`<button type="button" class="row" onclick="this.closest('.ov').remove();expenseModal(${g.id})"><span class="ic">${g.icon}</span><b>${esc(g.name)}</b></button>`).join(''))}
+ const g=S.d.groups.find(x=>x.id==gid),M=g.members;
+ const m=modal('Add expense',`<label>What was it for?<input class="in" name="title" required placeholder="Roadside momos"></label><label>Amount (₹)<input class="in" name="amount" type="number" step="0.01" min="0.01" required></label><label>Paid by<select class="in" name="payer">${opts(M,me())}</select></label><label>Split<select class="in" name="mode" onchange="this.form.dataset.mode=this.value"><option value="equal">Equally</option><option value="custom">Custom amounts</option></select></label><div class="eq"><label>Split between</label>${chips(M,'p',1)}</div><div class="cu">${M.map(u=>`<label>${u.id==me()?'You':esc(u.name)}<input class="in" name="c${u.id}" type="number" step="0.01" min="0" placeholder="0"></label>`).join('')}</div>`,
+  f=>api(`/groups/${gid}/expenses`,'POST',{title:f.get('title'),amount:+f.get('amount'),payer:+f.get('payer'),mode:f.get('mode'),participants:f.getAll('p').map(Number),custom:Object.fromEntries(M.map(u=>[u.id,+f.get('c'+u.id)||0]))}));
+ m.querySelector('form').dataset.mode='equal'}
+function settleModal(gid,from,to,amt){const g=S.d.groups.find(x=>x.id==gid);
+ modal('Record payment',`<label>Who paid<select class="in" name="from">${opts(g.members,from)}</select></label><label>Paid to<select class="in" name="to">${opts(g.members,to)}</select></label><label>Amount (₹)<input class="in" name="amount" type="number" step="0.01" min="0.01" value="${(amt/100).toFixed(2)}" required></label>`,
+  f=>api(`/groups/${gid}/settle`,'POST',{from:+f.get('from'),to:+f.get('to'),amount:+f.get('amount')}))}
+function settleMine(gid){const g=S.d.groups.find(x=>x.id==gid),p=g.plan.find(x=>x.from==me())||g.plan.find(x=>x.to==me());p?settleModal(gid,p.from,p.to,p.amt):toast('Nothing to settle here')}
+
+addEventListener('hashchange',render);
+S.meId?load().catch(fail):render();
+</script></body></html>
